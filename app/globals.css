@@ -1,27 +1,73 @@
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: oklch(0.067 0 0);
+    --foreground: oklch(1 0 0);
+    --card: oklch(0.12 0 0);
+    --card-foreground: oklch(1 0 0);
+    --popover: oklch(0.12 0 0);
+    --popover-foreground: oklch(1 0 0);
+    --primary: oklch(0.73 0.13 77);
+    --primary-foreground: oklch(0.067 0 0);
+    --secondary: oklch(0.18 0 0);
+    --secondary-foreground: oklch(1 0 0);
+    --muted: oklch(0.18 0 0);
+    --muted-foreground: oklch(0.52 0.01 264);
+    --accent: oklch(0.18 0 0);
+    --accent-foreground: oklch(1 0 0);
+    --destructive: oklch(0.63 0.22 29);
+    --destructive-foreground: oklch(1 0 0);
+    --border: oklch(0.18 0 0);
+    --input: oklch(0.18 0 0);
+    --ring: oklch(0.73 0.13 77);
+    --radius: 0.5rem;
   }
-}
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  .dark {
+    --background: oklch(0.067 0 0);
+    --foreground: oklch(1 0 0);
+    --card: oklch(0.12 0 0);
+    --card-foreground: oklch(1 0 0);
+    --popover: oklch(0.12 0 0);
+    --popover-foreground: oklch(1 0 0);
+    --primary: oklch(0.73 0.13 77);
+    --primary-foreground: oklch(0.067 0 0);
+    --secondary: oklch(0.18 0 0);
+    --secondary-foreground: oklch(1 0 0);
+    --muted: oklch(0.18 0 0);
+    --muted-foreground: oklch(0.52 0.01 264);
+    --accent: oklch(0.18 0 0);
+    --accent-foreground: oklch(1 0 0);
+    --destructive: oklch(0.63 0.22 29);
+    --destructive-foreground: oklch(1 0 0);
+    --border: oklch(0.18 0 0);
+    --input: oklch(0.18 0 0);
+    --ring: oklch(0.73 0.13 77);
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  html {
+    @apply font-sans;
+  }
 }
 
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+  .font-heading {
+    font-family: var(--font-heading), "Playfair Display", serif;
   }
 }
